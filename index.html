@@ -1,0 +1,940 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amada Vida | Servicio Integral de Salud Mental</title>
+    <link rel="icon" type="image/png" href="image/logo.png">
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        /* LOGO */
+        .brand-logo {
+            height: 56px;
+            width: auto;
+            display: block;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-text b {
+            display: block;
+            letter-spacing: 4px;
+            color: #6f2c91;
+        }
+
+        .brand-text small {
+            display: block;
+            font-size: 11px;
+        }
+
+        .footer-logo {
+            height: 80px;
+            width: auto;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* BOTÓN FLOTANTE WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            width: 62px;
+            height: 62px;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 34px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+            z-index: 9999;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            background: #1ebe5d;
+            transform: scale(1.1);
+        }
+
+        /* BOTÓN GOOGLE MEET */
+        .btn-meet {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: #4285F4;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 18px;
+            transition: 0.3s;
+        }
+
+        .btn-meet:hover {
+            background: #2869c7;
+            transform: translateY(-3px);
+        }
+
+        /* BOTÓN WHATSAPP EN CONTACTO */
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: #25D366;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+        }
+
+        /* BOTÓN INSTAGRAM */
+        .btn-instagram {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-instagram:hover {
+            transform: translateY(-3px);
+        }
+
+        /* CONTACTO DIGITAL */
+        .digital-contact {
+            margin-top: 35px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        .digital-contact h3 {
+            margin-bottom: 12px;
+        }
+
+        .digital-contact p {
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .brand-logo {
+                height: 44px;
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 30px;
+                bottom: 18px;
+                right: 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<div class="topline">
+    <div class="wrap topline-inner">
+
+        <span>
+            <i class="fa-solid fa-location-dot"></i>
+            Quito, Ecuador
+        </span>
+
+        <span>
+            <i class="fa-regular fa-clock"></i>
+            Atención con cita previa
+        </span>
+
+        <span>
+            <i class="fa-brands fa-whatsapp"></i>
+            0984290866 / 0998583583
+        </span>
+
+    </div>
+</div>
+
+
+<!-- MENÚ PRINCIPAL -->
+<header class="header">
+
+    <div class="wrap nav-wrap">
+
+        <a class="brand" href="#inicio">
+
+            <img src="image/logo.png" alt="Logo Amada Vida" class="brand-logo">
+
+            <span class="brand-text">
+                <b>AMADA VIDA</b>
+                <small>Servicio Integral de Psicología</small>
+            </span>
+
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav" id="nav">
+
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#especialidades">Especialidades</a>
+            <a href="#profesionales">Profesionales</a>
+            <a href="#contacto">Contacto</a>
+
+            <a class="login-link" href="login.html">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Iniciar sesión
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- PORTADA PRINCIPAL -->
+<section class="hero" id="inicio">
+
+    <div class="hero-shade"></div>
+
+    <div class="wrap hero-inner">
+
+        <div class="hero-copy">
+
+            <span class="eyebrow light">
+                <i class="fa-solid fa-heart"></i>
+                Tu bienestar emocional importa
+            </span>
+
+            <h1>
+                Bajo el lema "Donde el caos 
+                <br>
+                <em>encuentra su propósito".</em>
+            </h1>
+
+            <p>
+                Amada Vida (Servicio Integral de Salud Mental) es un centro de psicología clínica en Quito, Ecuador, fundado en 2026 por las psicoterapeutas Katherine Medina y Amada Ocaña
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="btn btn-ghost" href="#especialidades">
+                    Conocer servicios
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="hero-points">
+
+                <span>
+                    <i class="fa-solid fa-shield-heart"></i>
+                    Atención confidencial
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-user-doctor"></i>
+                    Profesionales especializados
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BENEFICIOS -->
+<section class="quick-stats">
+
+    <div class="wrap stats-grid">
+
+        <article>
+            <span class="stat-icon purple">
+                <i class="fa-solid fa-user-doctor"></i>
+            </span>
+
+            <div>
+                <b>Atención profesional</b>
+                <small>Acompañamiento especializado</small>
+            </div>
+        </article>
+
+        <article>
+            <span class="stat-icon blue">
+                <i class="fa-solid fa-heart"></i>
+            </span>
+
+            <div>
+                <b>Trato humano</b>
+                <small>Respeto y empatía</small>
+            </div>
+        </article>
+
+        <article>
+            <span class="stat-icon cyan">
+                <i class="fa-solid fa-laptop-medical"></i>
+            </span>
+
+            <div>
+                <b>Atención flexible</b>
+                <small>Presencial y virtual</small>
+            </div>
+        </article>
+
+        <article>
+            <span class="stat-icon purple">
+                <i class="fa-solid fa-calendar-days"></i>
+            </span>
+
+            <div>
+                <b>Citas programadas</b>
+                <small>Organiza tu tiempo</small>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- NOSOTROS -->
+<section class="section" id="nosotros">
+
+    <div class="wrap about-grid">
+
+        <div class="about-photo">
+
+            <img
+                src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=1000"
+                alt="Atención psicológica">
+
+            <div class="photo-caption">
+
+                <i class="fa-solid fa-hands-holding-circle"></i>
+
+                <span>
+                    <b>Un espacio seguro</b>
+                    <small>Tu historia merece ser escuchada</small>
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="about-copy">
+
+            <span class="eyebrow">CONÓCENOS</span>
+
+            <h2>
+                Nos constituimos como una marca de salud mental, que ofrece servicios de psicología clínica, psicología infantil y juvenil, psicoterapia, psicorrehabilitación, neuropsicología clínica y asesoría financiera. Nos interesa ofrecer atención con profesionalismo, ética y humanismo.
+            </h2>
+
+            <p>
+                 Enfoque clínico. Se especializan en psicoterapia basada en evidencia, principalmente en Terapia Dialéctico Conductual (DBT), Terapia Cognitivo-Conductual (TCC) y terapia sistémica familiar, abordando temas como regulación emocional, somatización y bienestar integral.
+            </p>
+
+            <p>
+                Modalidad de atención. Ofrecen consultas presenciales en Quito y atención psicológica en línea a través de sus canales oficiales como Amada Vida en TikTok y Amada Vida Ec en Facebook
+            </p>
+
+            <ul class="check-list">
+                <li>✓ Atención personalizada</li>
+                <li>✓ Respeto y confidencialidad</li>
+                <li>✓ Diferentes etapas y necesidades</li>
+            </ul>
+
+            <a href="#contacto" class="text-link">
+                Contáctanos →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ESPECIALIDADES -->
+<section class="section soft-bg" id="especialidades">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">ÁREAS DE ATENCIÓN</span>
+
+            <h2>Especialidades para acompañarte</h2>
+
+            <p>
+                Conoce nuestras áreas de atención psicológica
+                y encuentra la que se ajuste a tus necesidades.
+            </p>
+
+        </div>
+
+        <div class="specialty-grid">
+
+            <article class="specialty-card">
+
+                <span class="service-icon purple">
+                    <i class="fa-solid fa-brain"></i>
+                </span>
+
+                <h3>Psicología clínica</h3>
+
+                <p>
+                    Evaluación y acompañamiento de dificultades
+                    emocionales y psicológicas.
+                </p>
+
+            </article>
+
+            <article class="specialty-card">
+
+                <span class="service-icon blue">
+                    <i class="fa-solid fa-child-reaching"></i>
+                </span>
+
+                <h3>Psicología infantil</h3>
+
+                <p>
+                    Acompañamiento del desarrollo emocional
+                    y conductual de niños.
+                </p>
+
+            </article>
+
+            <article class="specialty-card">
+
+                <span class="service-icon cyan">
+                    <i class="fa-solid fa-people-roof"></i>
+                </span>
+
+                <h3>Psicología familiar</h3>
+
+                <p>
+                    Orientación para fortalecer la comunicación
+                    y convivencia familiar.
+                </p>
+
+            </article>
+
+            <article class="specialty-card">
+
+                <span class="service-icon purple">
+                    <i class="fa-solid fa-heart"></i>
+                </span>
+
+                <h3>Terapia de pareja</h3>
+
+                <p>
+                    Espacios de diálogo y acompañamiento
+                    para las relaciones.
+                </p>
+
+            </article>
+
+            <article class="specialty-card">
+
+                <span class="service-icon blue">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <h3>Psicología para adultos</h3>
+
+                <p>
+                    Apoyo en procesos personales,
+                    emocionales y sociales.
+                </p>
+
+            </article>
+
+            <article class="specialty-card">
+
+                <span class="service-icon cyan">
+                    <i class="fa-solid fa-users"></i>
+                </span>
+
+                <h3>Psicología adolescente</h3>
+
+                <p>
+                    Acompañamiento durante los cambios
+                    y desafíos de esta etapa.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROFESIONALES -->
+<section class="section" id="profesionales">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">NUESTRO EQUIPO</span>
+
+            <h2>Profesionales que te acompañan</h2>
+
+            <p>
+                Conoce a nuestro equipo de atención psicológica.
+            </p>
+
+        </div>
+
+        <div class="team-grid">
+
+            <article class="team-card">
+
+                <img
+                    src="image/Katherine Medina.jpg"
+                    alt="Profesional de psicología">
+
+                <div>
+                    <span>PSICOLOGA CLÍNICA / TCC y CONTEXTUAL</span>
+                    <h3>Katherine Medina </h3>
+                    <p>Psicóloga Clínica; Psicoterapeuta; terapeuta familiar</p>
+                </div>
+
+            </article>
+
+            <article class="team-card">
+
+                <img
+                    src="image/Amada Ocaña.jpg"
+                    alt="Profesional de psicología">
+
+                <div>
+                    <span>Clínica/Infanto Juvenil/ DBT</span>
+                    <h3>Kelly Amada Ocaña </h3>
+                    <p>Psicóloga Clínica; psicoterapeuta; psicóloga infantil y psicorrehabilitadora</p>
+                </div>
+
+            </article>
+
+            <article class="team-card">
+
+                <img
+                    src="image/Estefanía López.jpg"
+                    alt="Profesional de psicología">
+
+                <div>
+                    <span>Neuropsicóloga clínica </span>
+                    <h3>Estefanía López   </h3>
+                    <p>Psicóloga infantil y psicorrehabilitadora</p>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICIOS -->
+<section class="section soft-bg" id="servicios">
+
+    <div class="wrap service-feature">
+
+        <div>
+
+            <span class="eyebrow">NUESTROS SERVICIOS</span>
+
+            <h2>Atención pensada en tus necesidades.</h2>
+
+            <p>
+                Consulta las modalidades disponibles y conoce
+                nuestros servicios de atención psicológica.
+            </p>
+
+            <div class="service-line">
+
+                <i class="fa-solid fa-building"></i>
+
+                <span>
+                    <b>Consulta presencial</b>
+                    <small>
+                        Atención en las instalaciones del centro.
+                    </small>
+                </span>
+
+            </div>
+
+            <div class="service-line">
+
+                <i class="fa-solid fa-video"></i>
+
+                <span>
+                    <b>Consulta virtual</b>
+                    <small>
+                        Sesiones en línea mediante Google Meet.
+                    </small>
+                </span>
+
+            </div>
+
+            <div class="service-line">
+
+                <i class="fa-solid fa-clipboard-check"></i>
+
+                <span>
+                    <b>Evaluación psicológica</b>
+                    <small>
+                        Proceso de evaluación según cada necesidad.
+                    </small>
+                </span>
+
+            </div>
+
+            <!-- BOTÓN GOOGLE MEET -->
+            <a
+                class="btn-meet"
+                href="https://meet.google.com/ury-ksxd-cey"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <i class="fa-solid fa-video"></i>
+                Ingresar a videollamada
+
+            </a>
+
+            <br><br>
+
+            <a class="btn btn-primary" href="#profesionales">
+                Conocer profesionales
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <img
+            src="image/Amada Vida-convertido-de-png.png"
+            alt="Espacio de consulta">
+
+    </div>
+
+</section>
+
+
+<!-- PORTAL DE PACIENTES -->
+<section class="finance-strip">
+
+    <div class="wrap finance-inner">
+
+        <div>
+
+            <span class="eyebrow light">PORTAL DE PACIENTES</span>
+
+            <h2>
+                Consulta tus citas y mantén tu información organizada.
+            </h2>
+
+            <p>
+                Accede a tu espacio personal.
+            </p>
+
+        </div>
+
+        <a href="login.html" class="btn btn-white">
+            Ingresar al portal
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACTO -->
+<section class="section contact-section" id="contacto">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">CONTÁCTANOS</span>
+
+            <h2>Estamos para escucharte</h2>
+
+            <p>
+                Comunícate con nuestro equipo.
+                Estamos aquí para ayudarte.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+                    <b>Ubicación</b>
+                    <p>Quito, Ecuador</p>
+                </div>
+
+            </div>
+
+            <div class="contact-card">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                <div>
+                    <b>WhatsApp</b>
+                    <p>
+                        0984290866<br>
+                        0998583583
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="contact-card">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <div>
+                    <b>Correo</b>
+                    <p>amadavida.ec@gmail.com</p>
+                </div>
+
+            </div>
+
+            <div class="contact-card">
+
+                <i class="fa-brands fa-instagram"></i>
+
+                <div>
+                    <b>Instagram</b>
+                    <p>@amadavida_ec</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTACTO DIGITAL -->
+        <div class="digital-contact">
+
+            <h3>Conéctate con Amada Vida</h3>
+
+            <p>
+                Estamos disponibles para brindarte información
+                sobre nuestros servicios y atención psicológica.
+            </p>
+
+            <!-- WHATSAPP 1 -->
+            <a
+                href="https://wa.me/593984290866?text=Hola%2C%20deseo%20obtener%20informaci%C3%B3n%20sobre%20los%20servicios%20psicol%C3%B3gicos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-whatsapp">
+
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp 0984290866
+
+            </a>
+
+            <!-- WHATSAPP 2 -->
+            <a
+                href="https://wa.me/593998583583?text=Hola%2C%20deseo%20obtener%20informaci%C3%B3n%20sobre%20los%20servicios%20psicol%C3%B3gicos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-whatsapp">
+
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp 0998583583
+
+            </a>
+
+            <!-- INSTAGRAM -->
+            <a
+                href="https://www.instagram.com/amadavida_ec"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-instagram">
+
+                <i class="fa-brands fa-instagram"></i>
+                @amadavida_ec
+
+            </a>
+
+            <!-- CORREO -->
+            <a
+                href="mailto:amadavida.ec@gmail.com"
+                class="btn-meet"
+                style="background:#6f2c91; margin:6px;">
+
+                <i class="fa-solid fa-envelope"></i>
+                Escribir por correo
+
+            </a>
+
+            <!-- GOOGLE MEET -->
+            <a
+                href="https://meet.google.com/ury-ksxd-cey"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-meet"
+                style="margin:6px;">
+
+                <i class="fa-solid fa-video"></i>
+                Acceder a Google Meet
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- PIE DE PÁGINA -->
+<footer class="footer">
+
+    <div class="wrap footer-main">
+
+        <div>
+
+            <img src="image/logo.png" alt="Logo Amada Vida" class="footer-logo">
+
+            <h3>AMADA VIDA</h3>
+
+            <p>
+                Servicio Integral de Psicología.<br>
+                Atención con respeto, empatía y responsabilidad.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>Enlaces</h4>
+
+            <a href="#nosotros">Nosotros</a>
+            <a href="#especialidades">Especialidades</a>
+            <a href="#profesionales">Profesionales</a>
+            <a href="#contacto">Contacto</a>
+
+        </div>
+
+        <div>
+
+            <h4>Pacientes</h4>
+
+            <a href="login.html">Iniciar sesión</a>
+            <a href="login.html">Portal de pacientes</a>
+
+        </div>
+
+        <div>
+
+            <h4>Contacto</h4>
+
+            <p>Quito, Ecuador</p>
+            <p>WhatsApp: 0984290866 / 0998583583</p>
+            <p>amadavida.ec@gmail.com</p>
+            <p>
+                <a href="https://www.instagram.com/amadavida_ec" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i> @amadavida_ec
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Amada Vida. Todos los derechos reservados.
+    </div>
+
+</footer>
+
+
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a
+    href="https://wa.me/593984290866?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20Amada%20Vida."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    title="Escríbenos por WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

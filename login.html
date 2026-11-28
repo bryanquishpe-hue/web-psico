@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Pacientes | Equilibrio Mental</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;min-height:100vh;font-family:"DM Sans",sans-serif;color:#1e2a3d;
+    background:linear-gradient(135deg,#efe9ff 0%,#e3efff 50%,#e2f6ff 100%);
+}
+.hidden{display:none !important}
+
+/* ---------- MARCA ---------- */
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1e2a3d}
+.brand .mark{width:37px;height:37px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#38bdf8);color:#fff;display:grid;place-items:center}
+.brand b{display:block;font-family:"Manrope",sans-serif;letter-spacing:.08em;font-size:15px}
+.brand small{font-size:7px;letter-spacing:.2em;color:#8a94a6}
+
+/* ---------- AUTENTICACIÓN ---------- */
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(90,100,180,.15)}
+.auth-card{width:100%;max-width:400px;padding:30px}
+.auth-card .brand{margin-bottom:26px}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:.18em;color:#8b6fe0}
+.auth-card h1{font-family:"Manrope",sans-serif;font-size:25px;margin:10px 0 8px}
+.lead{font-size:11px;line-height:1.6;color:#6b7690;margin:0 0 20px}
+
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10px;font-weight:700;margin-bottom:6px}
+.field input,.field select,.field textarea{
+    width:100%;padding:11px 12px;border:1px solid #e3e8f0;border-radius:10px;
+    font-size:12px;font-family:inherit;outline:none;background:#fff;color:#1e2a3d;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#8b6fe0;box-shadow:0 0 0 3px rgba(139,111,224,.15)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid2 .full{grid-column:1/-1}
+
+.btn{
+    width:100%;border:0;cursor:pointer;padding:13px;border-radius:10px;color:#fff;
+    font-weight:700;font-size:12px;font-family:inherit;
+    background:linear-gradient(90deg,#a78bfa,#38bdf8);box-shadow:0 8px 18px rgba(99,140,240,.3);
+}
+.btn-sm{width:auto;padding:8px 14px;font-size:11px;box-shadow:none}
+.btn-ghost{background:#f1ecff;color:#7c5cd6;box-shadow:none}
+.btn-danger{background:#fdeaea;color:#c0392b;box-shadow:none}
+
+.msg{font-size:11px;min-height:16px;margin:0 0 10px;color:#c0392b}
+.msg.ok{color:#1f9d6b}
+.switch{text-align:center;margin:18px 0 0;font-size:11px;color:#6b7690}
+.switch a{color:#7c5cd6;font-weight:700;cursor:pointer;text-decoration:none}
+.back{display:block;text-align:center;margin:16px 0;font-size:10px;font-weight:700;color:#7c5cd6;text-decoration:none}
+.privacy{border-top:1px solid #eceff5;padding-top:14px;text-align:center;font-size:9px;color:#7b869b}
+
+/* ---------- PORTAL ---------- */
+.topbar{background:#fff;box-shadow:0 2px 12px rgba(90,100,180,.08)}
+.topbar-in{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.who{display:flex;align-items:center;gap:14px;font-size:12px}
+.who span{color:#6b7690}
+.container{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{
+    border:0;cursor:pointer;padding:10px 18px;border-radius:999px;font:inherit;font-size:12px;font-weight:700;
+    background:#fff;color:#6b7690;
+}
+.tab.active{background:linear-gradient(90deg,#a78bfa,#38bdf8);color:#fff}
+
+.panel{padding:26px}
+.panel h2{font-family:"Manrope",sans-serif;font-size:20px;margin:0 0 4px}
+.panel .sub{font-size:12px;color:#6b7690;margin:0 0 20px}
+
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.profile-item{background:#f7f8fc;border-radius:12px;padding:14px}
+.profile-item small{display:block;font-size:10px;color:#8a94a6;margin-bottom:4px;font-weight:700}
+.profile-item b{font-size:13px;word-break:break-word}
+
+.item{border:1px solid #e8ecf4;border-radius:14px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.item h3{margin:0 0 4px;font-size:14px;font-family:"Manrope",sans-serif}
+.item p{margin:0;font-size:12px;color:#6b7690;line-height:1.6}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:700}
+.b-pend{background:#fff4dc;color:#a8730a}
+.b-ok{background:#dcf5e9;color:#16795a}
+.b-cancel{background:#fdeaea;color:#c0392b}
+
+.empty{text-align:center;padding:30px 10px;color:#8a94a6;font-size:13px}
+.empty i{display:block;font-size:28px;margin-bottom:10px;color:#c9c2ee}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-size:10px;color:#8a94a6;padding:10px 8px;border-bottom:1px solid #e8ecf4}
+td{padding:12px 8px;border-bottom:1px solid #f0f2f8}
+.table-wrap{overflow-x:auto}
+.total{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.total div{background:#f7f8fc;border-radius:12px;padding:12px 18px;font-size:11px;color:#6b7690}
+.total b{display:block;font-size:18px;color:#1e2a3d;font-family:"Manrope",sans-serif}
+.note{font-size:10px;color:#8a94a6;margin-top:14px}
+
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.who span{display:none}}
+</style>
+</head>
+
+<body>
+
+<!-- ================= AUTENTICACIÓN ================= -->
+<div class="auth-page" id="authView">
+    <div class="card auth-card">
+
+        <a class="brand" href="index.html">
+            <span class="mark"><i class="fa-solid fa-brain"></i></span>
+            <span><b>EQUILIBRIO</b><small>CENTRO PSICOLÓGICO</small></span>
+        </a>
+
+        <!-- INICIAR SESIÓN -->
+        <div id="loginBox">
+            <span class="eyebrow">PORTAL DEL PACIENTE</span>
+            <h1>Bienvenido nuevamente</h1>
+            <p class="lead">Ingresa tu cédula y contraseña para continuar.</p>
+
+            <form id="loginForm">
+                <div class="field">
+                    <label for="loginCedula">Cédula</label>
+                    <input type="text" id="loginCedula" placeholder="10 dígitos" maxlength="10" inputmode="numeric" required>
+                </div>
+                <div class="field">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="Ingresa tu contraseña" required>
+                </div>
+                <div class="field">
+                    <label for="loginRol">Tipo de usuario</label>
+                    <select id="loginRol" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Paciente">Paciente</option>
+                        <option value="Médico">Médico</option>
+                    </select>
+                </div>
+                <p class="msg" id="loginMsg"></p>
+                <button class="btn" type="submit">Iniciar sesión <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+
+            <p class="switch">¿Aún no tienes cuenta? <a id="goRegister">Crear cuenta</a></p>
+        </div>
+
+        <!-- CREAR CUENTA -->
+        <div id="registerBox" class="hidden">
+            <span class="eyebrow">NUEVO USUARIO</span>
+            <h1>Crear cuenta</h1>
+            <p class="lead">Completa tus datos para registrarte en el portal.</p>
+
+            <form id="registerForm">
+                <div class="field">
+                    <label for="regNombres">Nombres y apellidos</label>
+                    <input type="text" id="regNombres" placeholder="Nombre completo" required>
+                </div>
+                <div class="grid2">
+                    <div class="field">
+                        <label for="regCedula">Cédula</label>
+                        <input type="text" id="regCedula" placeholder="10 dígitos" maxlength="10" inputmode="numeric" required>
+                    </div>
+                    <div class="field">
+                        <label for="regTelefono">Teléfono</label>
+                        <input type="tel" id="regTelefono" placeholder="09XXXXXXXX" maxlength="10" inputmode="numeric" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="regCorreo">Correo electrónico</label>
+                    <input type="email" id="regCorreo" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="field">
+                    <label for="regRol">Tipo de usuario</label>
+                    <select id="regRol" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Paciente">Paciente</option>
+                        <option value="Médico">Médico</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" required>
+                </div>
+                <p class="msg" id="registerMsg"></p>
+                <button class="btn" type="submit">Crear cuenta</button>
+            </form>
+
+            <p class="switch">¿Ya tienes cuenta? <a id="goLogin">Iniciar sesión</a></p>
+        </div>
+
+        <a class="back" href="index.html"><i class="fa-solid fa-arrow-left"></i> Volver a la página principal</a>
+        <div class="privacy"><i class="fa-solid fa-shield-halved"></i> Tu privacidad es importante para nosotros.</div>
+    </div>
+</div>
+
+<!-- ================= PORTAL DEL PACIENTE ================= -->
+<div id="appView" class="hidden">
+
+    <header class="topbar">
+        <div class="topbar-in">
+            <a class="brand" href="index.html">
+                <span class="mark"><i class="fa-solid fa-brain"></i></span>
+                <span><b>EQUILIBRIO</b><small>CENTRO PSICOLÓGICO</small></span>
+            </a>
+            <div class="who">
+                <span id="whoName"></span>
+                <button class="btn btn-sm btn-ghost" id="logoutBtn" type="button">
+                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="tabs">
+            <button class="tab active" data-tab="perfil"><i class="fa-regular fa-user"></i> Mi perfil</button>
+            <button class="tab" data-tab="citas"><i class="fa-regular fa-calendar-check"></i> Mis citas</button>
+            <button class="tab" data-tab="pagos"><i class="fa-regular fa-credit-card"></i> Mis pagos</button>
+        </div>
+
+        <!-- MI PERFIL -->
+        <section class="card panel" id="tab-perfil">
+            <h2>Mi perfil</h2>
+            <p class="sub">Tus datos personales registrados.</p>
+            <div class="profile-grid" id="profileData"></div>
+        </section>
+
+        <!-- MIS CITAS -->
+        <section class="card panel hidden" id="tab-citas">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+                <div>
+                    <h2>Mis citas</h2>
+                    <p class="sub">Citas agendadas y su estado.</p>
+                </div>
+                <button class="btn btn-sm" id="toggleBooking" type="button"><i class="fa-solid fa-plus"></i> Agendar nueva cita</button>
+            </div>
+
+            <!-- FORMULARIO DE AGENDAMIENTO -->
+            <form id="bookingForm" class="hidden" style="background:#f7f8fc;border-radius:14px;padding:20px;margin-bottom:20px">
+                <h2 style="font-size:16px;margin-bottom:14px">Solicitud de cita</h2>
+                <div class="grid2">
+                    <div class="field">
+                        <label>Especialidad *</label>
+                        <select id="specialty" required>
+                            <option value="">Selecciona una especialidad</option>
+                            <option>Psicología clínica</option>
+                            <option>Psicología infantil</option>
+                            <option>Psicología familiar</option>
+                            <option>Terapia de pareja</option>
+                            <option>Psicología para adultos</option>
+                            <option>Psicología adolescente</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Profesional *</label>
+                        <select id="professional" required>
+                            <option value="">Selecciona un profesional</option>
+                            <option>Profesional 1</option>
+                            <option>Profesional 2</option>
+                            <option>Profesional 3</option>
+                            <option>Primer profesional disponible</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Fecha preferida *</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="field">
+                        <label>Horario preferido *</label>
+                        <select id="time" required>
+                            <option value="">Selecciona primero la fecha</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Modalidad *</label>
+                        <select id="modality" required>
+                            <option value="">Selecciona modalidad</option>
+                            <option>Presencial</option>
+                            <option>Virtual</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Forma de pago preferida *</label>
+                        <select id="payment" required>
+                            <option value="">Selecciona forma de pago</option>
+                            <option>Transferencia bancaria</option>
+                            <option>Pago en el centro</option>
+                            <option>Consultar opciones</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label>Comentario opcional</label>
+                        <textarea id="notes" rows="2" placeholder="Comentario breve"></textarea>
+                    </div>
+                </div>
+                <label style="display:flex;gap:8px;font-size:11px;color:#6b7690;margin:4px 0 14px">
+                    <input type="checkbox" id="consent" required>
+                    <span>Autorizo que el centro utilice estos datos para contactarme sobre esta solicitud.</span>
+                </label>
+                <p class="msg" id="bookingMsg"></p>
+                <div class="actions">
+                    <button class="btn btn-sm" type="submit">Enviar solicitud de cita</button>
+                    <button class="btn btn-sm btn-ghost" type="button" id="cancelBooking">Cancelar</button>
+                </div>
+            </form>
+
+            <div id="citasList"></div>
+            <p class="note">Demostración local: los datos se guardan solo en este navegador. El botón "Simular confirmación" representa la validación del centro.</p>
+        </section>
+
+        <!-- MIS PAGOS -->
+        <section class="card panel hidden" id="tab-pagos">
+            <h2>Mis pagos</h2>
+            <p class="sub">Pagos pendientes y confirmados.</p>
+            <div class="total" id="pagosTotales"></div>
+            <div id="pagosList"></div>
+            <p class="note">Demostración local: no se procesan pagos reales. El botón "Simular pago" representa la confirmación del centro.</p>
+        </section>
+
+    </div>
+</div>
+
+<script>
+/* ============ ALMACENAMIENTO (localStorage) ============ */
+const DB = {
+    get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } },
+    set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+const $  = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+const PRECIOS = {
+    "Psicología clínica": 35, "Psicología infantil": 30, "Psicología familiar": 40,
+    "Terapia de pareja": 45, "Psicología para adultos": 35, "Psicología adolescente": 30
+};
+
+let sesionId = sessionStorage.getItem("sesionId");
+const usuarios = () => DB.get("eq_usuarios", []);
+const citas    = () => DB.get("eq_citas", []);
+const pagos    = () => DB.get("eq_pagos", []);
+const usuario  = () => usuarios().find(u => u.id === sesionId);
+// las cuentas antiguas sin rol se tratan como Paciente
+const rolDe    = u => u.rol || "Paciente";
+
+/* ============ VISTAS ============ */
+function mostrarAuth(){
+    $("appView").classList.add("hidden");
+    $("authView").classList.remove("hidden");
+}
+function mostrarApp(){
+    $("authView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    $("whoName").textContent = usuario().nombres + " · " + rolDe(usuario());
+    renderTodo();
+    window.scrollTo(0, 0);
+}
+$("goRegister").onclick = () => { $("loginBox").classList.add("hidden"); $("registerBox").classList.remove("hidden"); };
+$("goLogin").onclick    = () => { $("registerBox").classList.add("hidden"); $("loginBox").classList.remove("hidden"); };
+
+/* ============ 1. CREAR CUENTA ============ */
+$("registerForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = $("registerMsg");
+    msg.className = "msg";
+
+    const u = {
+        id: uid(),
+        nombres: $("regNombres").value.trim(),
+        cedula: $("regCedula").value.trim(),
+        telefono: $("regTelefono").value.trim(),
+        correo: $("regCorreo").value.trim().toLowerCase(),
+        rol: $("regRol").value,
+        password: $("regPassword").value
+    };
+
+    if (!/^\d{10}$/.test(u.cedula))            return msg.textContent = "La cédula debe tener 10 dígitos.";
+    if (!/^09\d{8}$/.test(u.telefono))         return msg.textContent = "El teléfono debe tener 10 dígitos y empezar con 09.";
+    if (!u.rol)                                return msg.textContent = "Selecciona si eres paciente o médico.";
+    if (u.password.length < 6)                 return msg.textContent = "La contraseña debe tener al menos 6 caracteres.";
+
+    const lista = usuarios();
+    if (lista.some(x => x.correo === u.correo))  return msg.textContent = "Ya existe una cuenta con ese correo.";
+    if (lista.some(x => x.cedula === u.cedula))  return msg.textContent = "Ya existe una cuenta con esa cédula.";
+
+    lista.push(u);
+    DB.set("eq_usuarios", lista);
+
+    sesionId = u.id;
+    sessionStorage.setItem("sesionId", sesionId);
+    e.target.reset();
+    mostrarApp();
+});
+
+/* ============ 2. INICIAR SESIÓN ============ */
+$("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const cedula = $("loginCedula").value.trim();
+    const pass = $("loginPassword").value;
+    const rol = $("loginRol").value;
+
+    if (!/^\d{10}$/.test(cedula)){
+        $("loginMsg").textContent = "La cédula debe tener 10 dígitos.";
+        return;
+    }
+    if (!rol){
+        $("loginMsg").textContent = "Selecciona si eres paciente o médico.";
+        return;
+    }
+
+    const u = usuarios().find(x => x.cedula === cedula && x.password === pass && rolDe(x) === rol);
+
+    if (!u){
+        $("loginMsg").textContent = "Cédula, contraseña o tipo de usuario incorrectos. Si no tienes cuenta, créala primero.";
+        return;
+    }
+    $("loginMsg").textContent = "";
+    sesionId = u.id;
+    sessionStorage.setItem("sesionId", sesionId);
+    e.target.reset();
+    mostrarApp();
+});
+
+/* ============ 6. CERRAR SESIÓN ============ */
+$("logoutBtn").onclick = () => {
+    sessionStorage.removeItem("sesionId");
+    sesionId = null;
+    mostrarAuth();
+};
+
+/* ============ PESTAÑAS ============ */
+document.querySelectorAll(".tab").forEach(btn => {
+    btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
+        ["perfil", "citas", "pagos"].forEach(n => $("tab-" + n).classList.toggle("hidden", n !== btn.dataset.tab));
+    };
+});
+
+/* ============ 3. MI PERFIL ============ */
+function renderPerfil(){
+    const u = usuario();
+    const items = [
+        ["Nombres y apellidos", u.nombres], ["Cédula", u.cedula],
+        ["Teléfono", u.telefono], ["Correo electrónico", u.correo],
+        ["Tipo de usuario", rolDe(u)]
+    ];
+    $("profileData").innerHTML = items.map(i =>
+        `<div class="profile-item"><small>${i[0]}</small><b>${esc(i[1])}</b></div>`).join("");
+}
+
+/* ============ 4. MIS CITAS ============ */
+const claseEstado = e => e === "Confirmada" || e === "Confirmado" ? "b-ok" : e === "Cancelada" ? "b-cancel" : "b-pend";
+
+function renderCitas(){
+    const mias = citas().filter(c => c.userId === sesionId).sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora));
+    if (!mias.length){
+        $("citasList").innerHTML = `<div class="empty"><i class="fa-regular fa-calendar"></i>Aún no tienes citas agendadas.</div>`;
+        return;
+    }
+    $("citasList").innerHTML = mias.map(c => `
+        <div class="item">
+            <div>
+                <h3>${esc(c.especialidad)}</h3>
+                <p>${esc(c.profesional)} · ${esc(c.modalidad)}<br>
+                   ${esc(c.fecha)} a las ${esc(c.hora)}</p>
+            </div>
+            <div class="actions">
+                <span class="badge ${claseEstado(c.estado)}">${esc(c.estado)}</span>
+                ${c.estado === "Pendiente" ? `
+                    <button class="btn btn-sm btn-ghost" data-confirmar="${c.id}">Simular confirmación</button>
+                    <button class="btn btn-sm btn-danger" data-cancelar="${c.id}">Cancelar</button>` : ""}
+            </div>
+        </div>`).join("");
+
+    document.querySelectorAll("[data-confirmar]").forEach(b => b.onclick = () => {
+        const l = citas(); l.find(c => c.id === b.dataset.confirmar).estado = "Confirmada";
+        DB.set("eq_citas", l); renderTodo();
+    });
+    document.querySelectorAll("[data-cancelar]").forEach(b => b.onclick = () => {
+        if (!confirm("¿Cancelar esta cita?")) return;
+        const l = citas(); l.find(c => c.id === b.dataset.cancelar).estado = "Cancelada";
+        DB.set("eq_citas", l);
+        // quita el pago pendiente asociado
+        DB.set("eq_pagos", pagos().filter(p => !(p.citaId === b.dataset.cancelar && p.estado === "Pendiente")));
+        renderTodo();
+    });
+}
+
+/* Formulario de agendamiento */
+const bookingForm = $("bookingForm");
+$("toggleBooking").onclick = () => bookingForm.classList.toggle("hidden");
+$("cancelBooking").onclick = () => { bookingForm.classList.add("hidden"); bookingForm.reset(); resetHorarios(); };
+
+const dateInput = $("date");
+dateInput.min = new Date().toISOString().split("T")[0];
+
+function resetHorarios(){ $("time").innerHTML = '<option value="">Selecciona primero la fecha</option>'; }
+
+dateInput.addEventListener("change", () => {
+    const sel = $("time");
+    if (!dateInput.value) return resetHorarios();
+    const dia = new Date(dateInput.value + "T00:00:00").getDay();
+    if (dia === 0){ sel.innerHTML = '<option value="">Domingo: sin atención</option>'; return; }
+
+    const horas = dia === 6
+        ? ["09:00", "10:00", "11:00", "12:00"]
+        : ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"];
+
+    // oculta horarios ya tomados por este usuario en esa fecha
+    const ocupadas = citas().filter(c => c.userId === sesionId && c.fecha === dateInput.value && c.estado !== "Cancelada").map(c => c.hora);
+    sel.innerHTML = '<option value="">Selecciona un horario</option>' +
+        horas.filter(h => !ocupadas.includes(h)).map(h => `<option>${h}</option>`).join("");
+});
+
+bookingForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = $("bookingMsg");
+    msg.className = "msg";
+
+    if (!$("time").value) return msg.textContent = "Selecciona un horario disponible.";
+
+    const cita = {
+        id: uid(), userId: sesionId,
+        especialidad: $("specialty").value, profesional: $("professional").value,
+        fecha: $("date").value, hora: $("time").value,
+        modalidad: $("modality").value, formaPago: $("payment").value,
+        notas: $("notes").value.trim(), estado: "Pendiente"
+    };
+
+    const lc = citas(); lc.push(cita); DB.set("eq_citas", lc);
+
+    // genera el pago pendiente de la cita
+    const lp = pagos();
+    lp.push({
+        id: uid(), citaId: cita.id, userId: sesionId,
+        concepto: "Consulta · " + cita.especialidad,
+        monto: PRECIOS[cita.especialidad] || 35,
+        formaPago: cita.formaPago, fecha: cita.fecha, estado: "Pendiente"
+    });
+    DB.set("eq_pagos", lp);
+
+    bookingForm.reset(); resetHorarios();
+    bookingForm.classList.add("hidden");
+    renderTodo();
+});
+
+/* ============ 5. MIS PAGOS ============ */
+function renderPagos(){
+    const mios = pagos().filter(p => p.userId === sesionId);
+    const pend = mios.filter(p => p.estado === "Pendiente").reduce((s, p) => s + p.monto, 0);
+    const conf = mios.filter(p => p.estado === "Confirmado").reduce((s, p) => s + p.monto, 0);
+
+    $("pagosTotales").innerHTML =
+        `<div>Pendiente<b>$${pend.toFixed(2)}</b></div><div>Confirmado<b>$${conf.toFixed(2)}</b></div>`;
+
+    if (!mios.length){
+        $("pagosList").innerHTML = `<div class="empty"><i class="fa-regular fa-credit-card"></i>Aún no tienes pagos registrados.</div>`;
+        return;
+    }
+    $("pagosList").innerHTML = `<div class="table-wrap"><table>
+        <thead><tr><th>Concepto</th><th>Fecha de la cita</th><th>Forma de pago</th><th>Monto</th><th>Estado</th><th></th></tr></thead>
+        <tbody>${mios.map(p => `
+            <tr>
+                <td>${esc(p.concepto)}</td>
+                <td>${esc(p.fecha)}</td>
+                <td>${esc(p.formaPago)}</td>
+                <td>$${p.monto.toFixed(2)}</td>
+                <td><span class="badge ${claseEstado(p.estado)}">${esc(p.estado)}</span></td>
+                <td>${p.estado === "Pendiente" ? `<button class="btn btn-sm btn-ghost" data-pagar="${p.id}">Simular pago</button>` : ""}</td>
+            </tr>`).join("")}
+        </tbody></table></div>`;
+
+    document.querySelectorAll("[data-pagar]").forEach(b => b.onclick = () => {
+        const l = pagos(); l.find(p => p.id === b.dataset.pagar).estado = "Confirmado";
+        DB.set("eq_pagos", l); renderTodo();
+    });
+}
+
+/* ============ INICIO ============ */
+function renderTodo(){ renderPerfil(); renderCitas(); renderPagos(); }
+
+if (sesionId && usuario()) mostrarApp(); else mostrarAuth();
+</script>
+
+</body>
+</html>
+
